@@ -10,7 +10,7 @@ defmodule OpenPairingsNunki.MixProject do
   def project do
     [
       app: :openpairings_nunki,
-      version: "0.9.1",
+      version: "0.9.2",
       elixir: "~> 1.18",
       deps: []
     ]
