@@ -35,6 +35,8 @@ defmodule OpenPairingsNunkiWeb.TournamentLive do
      assign(socket,
        page_title: gettext("Hall announcer"),
        enabled?: Features.enabled?(scope, Plugin.feature()),
+       owner_on?: true,
+       ready?: false,
        join: nil,
        note: nil,
        error: nil,
@@ -79,16 +81,22 @@ defmodule OpenPairingsNunkiWeb.TournamentLive do
     end
   end
 
-  # The buttons are not drawn with the feature off; a button that is not
-  # drawn is still an event anybody can send.
-  def handle_event(_event, _params, %{assigns: %{enabled?: false}} = socket),
-    do: {:noreply, assign(socket, error: off_text(), note: nil)}
+  # The buttons are not drawn with the feature off, for this account or for
+  # the tournament's owner; a button that is not drawn is still an event
+  # anybody can send.
+  def handle_event(_event, _params, %{assigns: %{ready?: false}} = socket),
+    do: {:noreply, assign(socket, error: blocked_text(socket.assigns), note: nil)}
 
   def handle_event("add", _params, socket) do
-    {:ok, join} = Hall.create_join_code(socket.assigns.current_scope, socket.assigns.tournament)
+    case Hall.create_join_code(socket.assigns.current_scope, socket.assigns.tournament) do
+      {:ok, join} ->
+        join = Map.put(join, :qr_svg, Mobile.qr_svg(join.url))
+        {:noreply, assign(socket, join: join, note: nil, error: nil)}
 
-    {:noreply,
-     assign(socket, join: Map.put(join, :qr_svg, Mobile.qr_svg(join.url)), note: nil, error: nil)}
+      # Switched off since the page last looked. Looking again says so.
+      {:error, :owner_off} ->
+        {:noreply, socket |> assign(join: nil, note: nil, error: nil) |> load()}
+    end
   end
 
   def handle_event("hide_join", _params, socket), do: {:noreply, assign(socket, join: nil)}
@@ -211,7 +219,9 @@ defmodule OpenPairingsNunkiWeb.TournamentLive do
   ## ---------- helpers ----------
 
   defp load(socket) do
-    %{current_scope: scope, tournament: t} = socket.assigns
+    %{current_scope: scope, tournament: t, enabled?: enabled?} = socket.assigns
+    # The server asks this of the owner at every join, so the page asks too.
+    owner_on? = Hall.feature_on?(t)
     announcers = Hall.list_announcers(scope, t)
     now = DateTime.utc_now(:second)
     rooms = Rooms.list(t)
@@ -219,6 +229,8 @@ defmodule OpenPairingsNunkiWeb.TournamentLive do
 
     socket
     |> assign(
+      owner_on?: owner_on?,
+      ready?: enabled? and owner_on?,
       countdown: Hall.current_countdown(t.id),
       latest_round: Tournaments.latest_published_round_number(t),
       announcers_count: length(rows),
@@ -307,6 +319,15 @@ defmodule OpenPairingsNunkiWeb.TournamentLive do
 
   defp off_text, do: gettext("The hall announcer is switched off for your account.")
 
+  defp owner_off_text,
+    do:
+      gettext(
+        "The account that owns this tournament has the hall announcer switched off, so no announcer can join it. Ask its owner to switch on \"Hall announcer (Nunki)\" under Features."
+      )
+
+  defp blocked_text(%{enabled?: false}), do: off_text()
+  defp blocked_text(_assigns), do: owner_off_text()
+
   defp clock(seconds), do: "#{div(seconds, 60)}:#{seconds |> rem(60) |> pad()}"
 
   defp pad(n) when n < 10, do: "0#{n}"
@@ -370,7 +391,11 @@ defmodule OpenPairingsNunkiWeb.TournamentLive do
           </p>
         </section>
 
-        <%= if @enabled? do %>
+        <section :if={@enabled? and not @owner_on?} id="nunki-owner-off" class="card">
+          <p class="error-note" role="alert">{owner_off_text()}</p>
+        </section>
+
+        <%= if @ready? do %>
           <section id="nunki-controls" class="card">
             <h2>{gettext("Round start")}</h2>
 
@@ -484,8 +509,9 @@ defmodule OpenPairingsNunkiWeb.TournamentLive do
           </section>
         <% end %>
 
-        <%!-- Outside the feature's switch on purpose: with the feature off the
-             admin still sees the announcers that joined, and can remove them. --%>
+        <%!-- Outside the feature's switch on purpose: with the feature off, here
+             or at the owner's, the admin still sees the announcers that joined,
+             and can remove them. --%>
         <section id="nunki-announcers" class="card">
           <h2>{gettext("Announcers")}</h2>
 
@@ -525,7 +551,7 @@ defmodule OpenPairingsNunkiWeb.TournamentLive do
                   </span>
 
                   <.form
-                    :if={@enabled?}
+                    :if={@ready?}
                     for={r.form}
                     id={"nunki-settings-#{r.id}"}
                     phx-change="settings_draft"
@@ -549,12 +575,12 @@ defmodule OpenPairingsNunkiWeb.TournamentLive do
                       {gettext("Save")}
                     </button>
                   </.form>
-                  <p :if={@enabled? and r.legacy_room} id={"#{dom_id}-legacy-room"} class="hint">
+                  <p :if={@ready? and r.legacy_room} id={"#{dom_id}-legacy-room"} class="hint">
                     {gettext("Typed as \"%{room}\", not a room of this tournament.",
                       room: r.legacy_room
                     )}
                   </p>
-                  <p :if={@enabled? and not @rooms?} id={"#{dom_id}-no-rooms"} class="hint">
+                  <p :if={@ready? and not @rooms?} id={"#{dom_id}-no-rooms"} class="hint">
                     {gettext("This tournament has no rooms yet; make them in Settings, Rooms.")}
                   </p>
                 </td>
@@ -585,13 +611,13 @@ defmodule OpenPairingsNunkiWeb.TournamentLive do
             </tbody>
           </table>
 
-          <div :if={@enabled?} class="actions">
+          <div :if={@ready?} class="actions">
             <button type="button" class="pe-btn primary" id="nunki-add" phx-click="add">
               {gettext("Add an announcer")}
             </button>
           </div>
 
-          <div :if={@enabled? and @join} id="nunki-join" style="margin-top: 12px">
+          <div :if={@ready? and @join} id="nunki-join" style="margin-top: 12px">
             <p class="hint">
               {gettext(
                 "Open Nunki on the hall PC, paste this link and press Join. Not at that PC? Scan the code with Manubrium on your phone, which passes the link on. It works once, until %{time}.",

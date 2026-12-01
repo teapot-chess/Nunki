@@ -45,7 +45,7 @@ defmodule NunkiWeb.HelpLive do
 
           <ol>
             <li>
-              In OpenPairings: de instellingen van het toernooi → Omroeper → "Omroeper toevoegen".
+              In OpenPairings: de instellingen van het toernooi → Omroeper → "Omroeper toevoegen". Geen knop? Dan moet "Omroeper (Nunki)" onder Functies aanstaan, bij jouw account en bij dat van de eigenaar van het toernooi; de pagina zegt bij wie het uitstaat.
             </li>
 
             <li>
@@ -264,7 +264,7 @@ defmodule NunkiWeb.HelpLive do
 
           <ol>
             <li>
-              In OpenPairings: the tournament's Settings → Hall announcer → "Add an announcer".
+              In OpenPairings: the tournament's Settings → Hall announcer → "Add an announcer". No button? "Hall announcer (Nunki)" has to be switched on under Features, for your account and for the tournament owner's; the page says whose is off.
             </li>
 
             <li>

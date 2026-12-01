@@ -260,6 +260,38 @@ defmodule OpenPairingsNunkiWeb.PagesTest do
 
       assert Repo.get!(Announcer, a.id).name == "Hall PC"
     end
+
+    test "with the owner's feature off, a collaborator is told and gets no link", %{
+      conn: conn,
+      user: owner,
+      scope: scope,
+      t: t
+    } do
+      %{user: other} = setup_admin(%{user: PairingsEngine.AccountsFixtures.user_fixture()})
+      {:ok, invite} = Tournaments.add_collaborator(scope, t, other.email)
+      {:ok, _} = Tournaments.accept_invitation(Scope.for_user(other), invite.invite_token)
+      conn = log_in_user(conn, other)
+
+      view = page(conn, t)
+      assert has_element?(view, "#nunki-add")
+      refute has_element?(view, "#nunki-owner-off")
+
+      # Switched off while the page is open: the button is still there to press.
+      {:ok, _} = Features.set_enabled(owner, [])
+      view |> element("#nunki-add") |> render_click()
+
+      assert has_element?(view, "#nunki-owner-off")
+      refute has_element?(view, "#nunki-add")
+      refute has_element?(view, "#nunki-join")
+      refute has_element?(view, "#nunki-controls")
+      refute has_element?(view, "#nunki-not-enabled")
+
+      render_click(view, "add", %{})
+      assert has_element?(view, "#nunki-error")
+
+      assert {:error, :owner_off} = Hall.create_join_code(Scope.for_user(other), t)
+      assert Repo.aggregate(OpenPairingsNunki.JoinCode, :count) == 0
+    end
   end
 
   describe "the overview" do
