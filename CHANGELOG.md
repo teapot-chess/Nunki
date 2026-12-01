@@ -15,6 +15,8 @@ tagged so that a version can be skimmed:
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-01
+
 - [Fix] **A tournament whose owner has the announcer switched off no longer hands out join links.** The page offered the link, the server refused it, and Nunki reported it "used or expired", which it was neither. Another link met the same end, indefinitely. The page now says the owner has to switch on "Hall announcer (Nunki)" under Features, and offers nothing that cannot work. Announcers already joined are still listed and can still be removed. This is the OpenPairings plug-in; Nunki itself only gained a sentence in its manual.
 - [Removed] **A stylesheet rule for a two-button row that does not exist.** Nothing was ever styled by it. The rest of the sweep for dead code and slow paths found nothing to remove or speed up.
 
