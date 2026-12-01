@@ -80,9 +80,20 @@ defmodule OpenPairingsNunki.Hall do
   @doc """
   A new join code for `tournament`: `{:ok, %{code, url, expires_at}}`. The
   code is shown to the arbiter once and kept here only as its hash.
+
+  `{:error, :owner_off}` while the account that owns the tournament has the
+  announcer switched off (`feature_on?/1`). `redeem_join_code/2` refuses such
+  a code, and a link that cannot work is not handed out.
   """
   def create_join_code(%Scope{} = scope, %Tournament{} = tournament) do
     tournament = authorize!(scope, tournament)
+
+    if feature_on?(tournament),
+      do: {:ok, insert_join_code(scope, tournament)},
+      else: {:error, :owner_off}
+  end
+
+  defp insert_join_code(scope, tournament) do
     code = random_code()
     now = now()
     expires_at = DateTime.add(now, @code_ttl_seconds)
@@ -95,7 +106,7 @@ defmodule OpenPairingsNunki.Hall do
         created_by_id: scope.user.id
       })
 
-    {:ok, %{code: code, url: join_url(code), expires_at: expires_at}}
+    %{code: code, url: join_url(code), expires_at: expires_at}
   end
 
   @doc """

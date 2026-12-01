@@ -11,19 +11,19 @@
 msgid ""
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:316
+#: lib/openpairings_nunki_web/live/tournament_live.ex:337
 #, elixir-autogen, elixir-format
 msgid "1 minute"
 msgid_plural "%{count} minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:502
+#: lib/openpairings_nunki_web/live/tournament_live.ex:533
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:585
+#: lib/openpairings_nunki_web/live/tournament_live.ex:616
 #, elixir-autogen, elixir-format
 msgid "Add an announcer"
 msgstr ""
@@ -33,62 +33,62 @@ msgstr ""
 msgid "Adds \"Hall announcer\" to a tournament's Settings: join a hall PC running Nunki, and it reads each round's pairings aloud and shows the countdown to the start of the round."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:75
+#: lib/openpairings_nunki_web/live/tournament_live.ex:77
 #, elixir-autogen, elixir-format
 msgid "Announcer removed."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:485
+#: lib/openpairings_nunki_web/live/tournament_live.ex:516
 #, elixir-autogen, elixir-format
 msgid "Announcers"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:188
+#: lib/openpairings_nunki_web/live/tournament_live.ex:196
 #, elixir-autogen, elixir-format
 msgid "Asked the announcers to stop."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:408
+#: lib/openpairings_nunki_web/live/tournament_live.ex:433
 #, elixir-autogen, elixir-format
 msgid "Cancel the countdown"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:306
+#: lib/openpairings_nunki_web/live/tournament_live.ex:318
 #, elixir-autogen, elixir-format
 msgid "Choose one of the lengths offered."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:612
+#: lib/openpairings_nunki_web/live/tournament_live.ex:643
 #, elixir-autogen, elixir-format
 msgid "Copied"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:614
+#: lib/openpairings_nunki_web/live/tournament_live.ex:645
 #, elixir-autogen, elixir-format
 msgid "Copy"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:423
+#: lib/openpairings_nunki_web/live/tournament_live.ex:448
 #, elixir-autogen, elixir-format
 msgid "Countdown"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:159
+#: lib/openpairings_nunki_web/live/tournament_live.ex:167
 #, elixir-autogen, elixir-format
 msgid "Countdown cancelled."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:392
+#: lib/openpairings_nunki_web/live/tournament_live.ex:417
 #, elixir-autogen, elixir-format
 msgid "Countdown for round %{n}:"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:146
+#: lib/openpairings_nunki_web/live/tournament_live.ex:154
 #, elixir-autogen, elixir-format
 msgid "Countdown started for round %{n}."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:624
+#: lib/openpairings_nunki_web/live/tournament_live.ex:655
 #, elixir-autogen, elixir-format
 msgid "Done"
 msgstr ""
@@ -107,44 +107,44 @@ msgstr ""
 msgid "Hall announcer (Nunki)"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:498
+#: lib/openpairings_nunki_web/live/tournament_live.ex:529
 #, elixir-autogen, elixir-format
 msgid "Last seen"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:385
+#: lib/openpairings_nunki_web/live/tournament_live.ex:410
 #, elixir-autogen, elixir-format
 msgid "Latest published round: %{n}."
 msgstr ""
 
 #: lib/openpairings_nunki_web/live/index_live.ex:74
-#: lib/openpairings_nunki_web/live/tournament_live.ex:494
-#: lib/openpairings_nunki_web/live/tournament_live.ex:534
+#: lib/openpairings_nunki_web/live/tournament_live.ex:525
+#: lib/openpairings_nunki_web/live/tournament_live.ex:565
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:488
+#: lib/openpairings_nunki_web/live/tournament_live.ex:519
 #, elixir-autogen, elixir-format
 msgid "No announcer has joined this tournament yet."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:163
+#: lib/openpairings_nunki_web/live/tournament_live.ex:171
 #, elixir-autogen, elixir-format
 msgid "No countdown is running."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:225
+#: lib/openpairings_nunki_web/live/tournament_live.ex:237
 #, elixir-autogen, elixir-format
 msgid "No room"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:304
+#: lib/openpairings_nunki_web/live/tournament_live.ex:316
 #, elixir-autogen, elixir-format
 msgid "No round is published yet. Publish the pairings first."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:379
+#: lib/openpairings_nunki_web/live/tournament_live.ex:404
 #, elixir-autogen, elixir-format
 msgid "No round is published yet. The countdown and the reading aloud are for the latest published round."
 msgstr ""
@@ -159,52 +159,52 @@ msgstr ""
 msgid "Nunki runs on a PC in the playing hall with speakers. It shows the countdown to the start of the round and reads the pairings aloud, and it hears about each round from here the moment the pairings are public."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:591
+#: lib/openpairings_nunki_web/live/tournament_live.ex:622
 #, elixir-autogen, elixir-format
 msgid "Open Nunki on the hall PC, paste this link and press Join. Not at that PC? Scan the code with Manubrium on your phone, which passes the link on. It works once, until %{time}."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:472
+#: lib/openpairings_nunki_web/live/tournament_live.ex:502
 #, elixir-autogen, elixir-format
 msgid "Read the pairings aloud"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:179
+#: lib/openpairings_nunki_web/live/tournament_live.ex:187
 #, elixir-autogen, elixir-format
 msgid "Reading round %{n} aloud."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:576
+#: lib/openpairings_nunki_web/live/tournament_live.ex:607
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:574
+#: lib/openpairings_nunki_web/live/tournament_live.ex:605
 #, elixir-autogen, elixir-format
 msgid "Remove this announcer? It forgets this tournament."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:500
+#: lib/openpairings_nunki_web/live/tournament_live.ex:531
 #, elixir-autogen, elixir-format
 msgid "Reports"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:540
+#: lib/openpairings_nunki_web/live/tournament_live.ex:571
 #, elixir-autogen, elixir-format
 msgid "Room"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:375
+#: lib/openpairings_nunki_web/live/tournament_live.ex:400
 #, elixir-autogen, elixir-format
 msgid "Round start"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:544
+#: lib/openpairings_nunki_web/live/tournament_live.ex:575
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:118
+#: lib/openpairings_nunki_web/live/tournament_live.ex:126
 #, elixir-autogen, elixir-format
 msgid "Saved."
 msgstr ""
@@ -214,56 +214,56 @@ msgstr ""
 msgid "Sends each round's pairings to the announcers in the hall the moment they are public, and lets you start the round countdown and the reading aloud from here."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:352
+#: lib/openpairings_nunki_web/live/tournament_live.ex:373
 #, elixir-autogen, elixir-format
 msgid "Settings - Hall announcer"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:433
+#: lib/openpairings_nunki_web/live/tournament_live.ex:458
 #, elixir-autogen, elixir-format
 msgid "Start the countdown"
 msgstr ""
 
 #: lib/openpairings_nunki_web/live/index_live.ex:75
-#: lib/openpairings_nunki_web/live/tournament_live.ex:496
+#: lib/openpairings_nunki_web/live/tournament_live.ex:527
 #, elixir-autogen, elixir-format
 msgid "State"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:476
+#: lib/openpairings_nunki_web/live/tournament_live.ex:506
 #, elixir-autogen, elixir-format
 msgid "Stop reading"
 msgstr ""
 
 #: lib/openpairings_nunki_web/live/index_live.ex:58
-#: lib/openpairings_nunki_web/live/tournament_live.ex:368
+#: lib/openpairings_nunki_web/live/tournament_live.ex:389
 #, elixir-autogen, elixir-format
 msgid "Switch it on in your settings."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:78
-#: lib/openpairings_nunki_web/live/tournament_live.ex:127
+#: lib/openpairings_nunki_web/live/tournament_live.ex:80
+#: lib/openpairings_nunki_web/live/tournament_live.ex:135
 #, elixir-autogen, elixir-format
 msgid "That announcer is already gone."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:124
+#: lib/openpairings_nunki_web/live/tournament_live.ex:132
 #, elixir-autogen, elixir-format
 msgid "That room does not exist in this tournament."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:355
+#: lib/openpairings_nunki_web/live/tournament_live.ex:376
 #, elixir-autogen, elixir-format
 msgid "The announcers in the hall read each round's pairings aloud as soon as they are public, and show the countdown to the start of the round."
 msgstr ""
 
 #: lib/openpairings_nunki_web/live/index_live.ex:56
-#: lib/openpairings_nunki_web/live/tournament_live.ex:308
+#: lib/openpairings_nunki_web/live/tournament_live.ex:320
 #, elixir-autogen, elixir-format
 msgid "The hall announcer is switched off for your account."
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:553
+#: lib/openpairings_nunki_web/live/tournament_live.ex:584
 #, elixir-autogen, elixir-format
 msgid "This tournament has no rooms yet; make them in Settings, Rooms."
 msgstr ""
@@ -273,7 +273,7 @@ msgstr ""
 msgid "Tournament"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:548
+#: lib/openpairings_nunki_web/live/tournament_live.ex:579
 #, elixir-autogen, elixir-format
 msgid "Typed as \"%{room}\", not a room of this tournament."
 msgstr ""
@@ -283,76 +283,81 @@ msgstr ""
 msgid "Your announcers"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:318
+#: lib/openpairings_nunki_web/live/tournament_live.ex:339
 #, elixir-autogen, elixir-format
 msgid "never"
 msgstr ""
 
 #: lib/openpairings_nunki_web/live/index_live.ex:89
-#: lib/openpairings_nunki_web/live/tournament_live.ex:559
+#: lib/openpairings_nunki_web/live/tournament_live.ex:590
 #, elixir-autogen, elixir-format
 msgid "offline"
 msgstr ""
 
 #: lib/openpairings_nunki_web/live/index_live.ex:89
-#: lib/openpairings_nunki_web/live/tournament_live.ex:559
+#: lib/openpairings_nunki_web/live/tournament_live.ex:590
 #, elixir-autogen, elixir-format
 msgid "online"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:327
+#: lib/openpairings_nunki_web/live/tournament_live.ex:348
 #, elixir-autogen, elixir-format
 msgid "quiet"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:326
+#: lib/openpairings_nunki_web/live/tournament_live.ex:347
 #, elixir-autogen, elixir-format
 msgid "speaking"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:458
+#: lib/openpairings_nunki_web/live/tournament_live.ex:486
 #, elixir-autogen, elixir-format
 msgid "Announce"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:279
+#: lib/openpairings_nunki_web/live/tournament_live.ex:291
 #, elixir-autogen, elixir-format
 msgid "Announced to 1 announcer."
 msgid_plural "Announced to %{count} announcers."
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:292
+#: lib/openpairings_nunki_web/live/tournament_live.ex:304
 #, elixir-autogen, elixir-format
 msgid "Arbiter's desk"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:291
+#: lib/openpairings_nunki_web/live/tournament_live.ex:303
 #, elixir-autogen, elixir-format
 msgid "Hand in results"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:289
+#: lib/openpairings_nunki_web/live/tournament_live.ex:301
 #, elixir-autogen, elixir-format
 msgid "Phones off"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:460
+#: lib/openpairings_nunki_web/live/tournament_live.ex:490
 #, elixir-autogen, elixir-format
 msgid "Say it in the hall"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:288
+#: lib/openpairings_nunki_web/live/tournament_live.ex:300
 #, elixir-autogen, elixir-format
 msgid "Silence"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:290
+#: lib/openpairings_nunki_web/live/tournament_live.ex:302
 #, elixir-autogen, elixir-format
 msgid "Take your seats"
 msgstr ""
 
-#: lib/openpairings_nunki_web/live/tournament_live.ex:284
+#: lib/openpairings_nunki_web/live/tournament_live.ex:296
 #, elixir-autogen, elixir-format
 msgid "Type what to announce."
+msgstr ""
+
+#: lib/openpairings_nunki_web/live/tournament_live.ex:324
+#, elixir-autogen, elixir-format
+msgid "The account that owns this tournament has the hall announcer switched off, so no announcer can join it. Ask its owner to switch on \"Hall announcer (Nunki)\" under Features."
 msgstr ""

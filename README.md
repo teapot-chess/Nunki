@@ -171,6 +171,8 @@ or use a machine without a desktop, where ALSA is the sound server.
 
 1. In OpenPairings (on pairings.cloud): the tournament's Settings → *Hall announcer* →
    "Add an announcer". A link appears, good once and for fifteen minutes.
+   No button? "Hall announcer (Nunki)" has to be switched on under *Features*, for
+   your account and for the tournament owner's; the page says whose is off.
 2. Paste it into "Join a tournament" on Nunki's control page, press Join.
    OpenPairings open on another device than the hall PC? Scan the QR code
    beside the link with Manubrium on your phone: it knows the link is for
