@@ -44,7 +44,7 @@ jobs:
         uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           elixir-version: "1.20"
-          otp-version: "29.0"
+          otp-version: "29.2"
 
       - name: Restore dependencies and build cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -52,8 +52,8 @@ jobs:
           path: |
             deps
             _build
-          key: ${{ runner.environment }}-${{ runner.os }}-mix-otp29.0-ex1.20-${{ hashFiles('mix.lock') }}
-          restore-keys: ${{ runner.environment }}-${{ runner.os }}-mix-otp29.0-ex1.20-
+          key: ${{ runner.environment }}-${{ runner.os }}-mix-otp29.2-ex1.20-${{ hashFiles('mix.lock') }}
+          restore-keys: ${{ runner.environment }}-${{ runner.os }}-mix-otp29.2-ex1.20-
 
       # --check-locked: a constraint edited in mix.exs without the lock file
       # would otherwise be resolved here, silently, into a set of
@@ -104,7 +104,7 @@ jobs:
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           elixir-version: "1.20"
-          otp-version: "29.0.5"
+          otp-version: "29.2.1"
 
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
         with:
@@ -116,8 +116,8 @@ jobs:
           path: |
             deps
             _build
-          key: ${{ runner.environment }}-${{ runner.os }}-mix-otp29.0.5-ex1.20-${{ hashFiles('mix.lock') }}
-          restore-keys: ${{ runner.environment }}-${{ runner.os }}-mix-otp29.0.5-ex1.20-
+          key: ${{ runner.environment }}-${{ runner.os }}-mix-otp29.2.1-ex1.20-${{ hashFiles('mix.lock') }}
+          restore-keys: ${{ runner.environment }}-${{ runner.os }}-mix-otp29.2.1-ex1.20-
 
       - run: mix deps.get --check-locked
 
@@ -180,7 +180,7 @@ jobs:
         if: env.SIBLINGS_TOKEN != ''
         with:
           elixir-version: "1.20"
-          otp-version: "29.0"
+          otp-version: "29.2"
 
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: env.SIBLINGS_TOKEN != ''
@@ -188,8 +188,8 @@ jobs:
           path: |
             openpairings/deps
             openpairings/_build
-          key: ${{ runner.environment }}-${{ runner.os }}-mix-plugin-otp29.0-ex1.20-${{ hashFiles('openpairings/mix.lock') }}
-          restore-keys: ${{ runner.environment }}-${{ runner.os }}-mix-plugin-otp29.0-ex1.20-
+          key: ${{ runner.environment }}-${{ runner.os }}-mix-plugin-otp29.2-ex1.20-${{ hashFiles('openpairings/mix.lock') }}
+          restore-keys: ${{ runner.environment }}-${{ runner.os }}-mix-plugin-otp29.2-ex1.20-
 
       - name: Install OpenPairings' dependencies
         if: env.SIBLINGS_TOKEN != ''
@@ -229,15 +229,15 @@ jobs:
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           elixir-version: "1.20"
-          otp-version: "29.0"
+          otp-version: "29.2"
 
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             deps
             _build
-          key: ${{ runner.environment }}-${{ runner.os }}-mix-contracts-otp29.0-ex1.20-${{ hashFiles('mix.lock') }}
-          restore-keys: ${{ runner.environment }}-${{ runner.os }}-mix-contracts-otp29.0-ex1.20-
+          key: ${{ runner.environment }}-${{ runner.os }}-mix-contracts-otp29.2-ex1.20-${{ hashFiles('mix.lock') }}
+          restore-keys: ${{ runner.environment }}-${{ runner.os }}-mix-contracts-otp29.2-ex1.20-
 
       - run: mix deps.get --check-locked
 
