@@ -210,8 +210,7 @@ defmodule NunkiWeb.HelpLive do
 
           <p>
             Eén bestand, <span class="mono">state.json</span>, in een map die nooit binnen het programma zelf ligt, zodat een update of het verwijderen van Nunki er niet aan komt: op Windows <span class="mono">%LOCALAPPDATA%\NunkiData</span>, op een Mac <span class="mono">~/Library/Application Support/NunkiData</span>, op Linux met install.sh <span class="mono">/var/lib/nunki</span>, anders <span class="mono">~/.nunki</span>. De omgevingsvariabele
-            <span class="mono">NUNKI_DATA</span>
-            kiest een andere.
+            <span class="mono">NUNKI_DATA</span> kiest een andere.
           </p>
 
           <p>
@@ -425,8 +424,7 @@ defmodule NunkiWeb.HelpLive do
 
           <p>
             One file, <span class="mono">state.json</span>, in a folder that is never inside the program itself, so that an update or removing Nunki does not touch it: on Windows <span class="mono">%LOCALAPPDATA%\NunkiData</span>, on a Mac <span class="mono">~/Library/Application Support/NunkiData</span>, on Linux with install.sh <span class="mono">/var/lib/nunki</span>, otherwise <span class="mono">~/.nunki</span>. The environment variable
-            <span class="mono">NUNKI_DATA</span>
-            picks another.
+            <span class="mono">NUNKI_DATA</span> picks another.
           </p>
 
           <p>
