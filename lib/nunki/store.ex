@@ -28,9 +28,11 @@ defmodule Nunki.Store do
   and `tournament/1` leave it out, so a page cannot show what it was never
   given. Only the link asks for it (`key/1`).
 
-  A file that is not JSON (somebody's editor, a disk that lied) is put
-  aside as `state.json.broken-<time>` and Nunki starts as if new: a hall
-  that has to join again is better than a program that does not start.
+  A file that is not JSON (somebody's editor, a disk that lied), or that is
+  there and cannot be read (it belongs to root, another program holds it),
+  is put aside as `state.json.broken-<time>` and Nunki starts as if new: a
+  hall that has to join again is better than a program that does not start.
+  Only a file that is not there is a first start.
   """
 
   use GenServer
@@ -43,6 +45,9 @@ defmodule Nunki.Store do
     "read_on_publish" => true,
     "update_check" => "ask"
   }
+
+  # A second in all, then the file is put aside.
+  @read_tries 5
 
   def start_link(opts \\ []) do
     GenServer.start_link(__MODULE__, opts, name: Keyword.get(opts, :name, __MODULE__))
@@ -220,26 +225,8 @@ defmodule Nunki.Store do
   defp public(nil), do: nil
   defp public(tournament), do: Map.delete(tournament, "key")
 
-  # sobelow_skip ["Traversal.FileModule"]
   defp load(path) do
-    data =
-      case File.read(path) do
-        {:ok, text} ->
-          case Jason.decode(text) do
-            {:ok, %{} = data} ->
-              data
-
-            _broken ->
-              aside = "#{path}.broken-#{System.os_time(:second)}"
-              File.rename(path, aside)
-              Logger.warning("state.json could not be read; it was put aside as #{aside}")
-              %{}
-          end
-
-        {:error, _none} ->
-          %{}
-      end
-
+    data = read(path, @read_tries)
     fresh? = not Map.has_key?(data, "device_id")
 
     data =
@@ -256,6 +243,29 @@ defmodule Nunki.Store do
     # for the file.
     if fresh?, do: write(path, data)
     data
+  end
+
+  # sobelow_skip ["Traversal.FileModule"]
+  defp read(path, tries) do
+    with {:ok, text} <- File.read(path),
+         {:ok, %{} = data} <- Jason.decode(text) do
+      data
+    else
+      {:error, :enoent} ->
+        %{}
+
+      # There, but not for us: on Windows a virus scanner or a backup holds a
+      # file for a moment. Worth a second look before it is given up.
+      {:error, reason} when is_atom(reason) and tries > 1 ->
+        Process.sleep(200)
+        read(path, tries - 1)
+
+      _unreadable ->
+        aside = "#{path}.broken-#{System.os_time(:second)}"
+        File.rename(path, aside)
+        Logger.warning("state.json could not be read; it was put aside as #{aside}")
+        %{}
+    end
   end
 
   defp save(state, data) do
