@@ -15,6 +15,8 @@ tagged so that a version can be skimmed:
 
 ## [Unreleased]
 
+- [Fix] **A state file that cannot be read is no longer taken for a first start.** Nunki started once as root, or a backup program holding `state.json` for a moment, was enough: the next start found nothing it could read, concluded it was new here, and wrote an empty file over every joined tournament. It now tries for a second, and then puts the file aside as `state.json.broken-<time>`, as it always did with one that made no sense.
+
 ## [0.9.3] - 2026-12-24
 
 - [Security] Phoenix 1.8.19, LiveView 1.2.18, Plug 1.21.0 and Mint 1.12.1, past this week's advisories (EEF-CVE-2026-134907, -140329, -147458, -155471 and a few smaller ones).
